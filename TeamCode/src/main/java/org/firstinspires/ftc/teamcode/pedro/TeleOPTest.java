@@ -95,6 +95,8 @@ public class TeleOPTest extends OpMode {
             intakemotor.setPower(0);
             intakeOn = false;
         }
+        
+
     }
     private void buttonB() {
         if (gateOn == false && gamepad2.backWasPressed()) {
@@ -106,7 +108,7 @@ public class TeleOPTest extends OpMode {
             gateOn = false;
 
 
-        }// test
+        }// testzbvnbvnb
     }
 
 }
