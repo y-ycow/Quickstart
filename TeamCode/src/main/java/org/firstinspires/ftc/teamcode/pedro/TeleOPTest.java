@@ -14,12 +14,16 @@ public class TeleOPTest extends OpMode {
 
     private DcMotor intakemotor;
     private DcMotor shootmotor;
+
+    private DcMotor gateMotor;
     private Servo ShooterSpinServo;
 
 
     Follower follower;
     PoseFactory p = PoseFactory.degrees();
     boolean intakeOn;
+
+    boolean gateOn;
     double hoodAngle;
     double ydistfromhive;
     double xdistfromhive;
@@ -40,6 +44,7 @@ public class TeleOPTest extends OpMode {
         follower.update();
         intakeOn = false;
         intakemotor = hardwareMap.get(DcMotor.class, "intakemotor");
+        gateMotor = hardwareMap.get(DcMotor.class, "gateMotor");
         shootmotor = hardwareMap.get(DcMotor.class, "shootmotor");
         ShooterSpinServo = hardwareMap.get(Servo.class, "ShooterSpinServo");
 
@@ -89,6 +94,18 @@ public class TeleOPTest extends OpMode {
         else if (intakeOn == true && gamepad2.aWasPressed()){
             intakemotor.setPower(0);
             intakeOn = false;
+        }
+    }
+    private void buttonB() {
+        if (gateOn == false && gamepad2.backWasPressed()) {
+            gateMotor.setPower(.9);
+            gateOn = true;
+        }
+        else if (gateOn == true && gamepad2.aWasPressed()) {
+            gateMotor.setPower(0);
+            gateOn = false;
+
+
         }
     }
 
