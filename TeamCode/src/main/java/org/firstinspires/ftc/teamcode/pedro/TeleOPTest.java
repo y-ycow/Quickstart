@@ -68,6 +68,7 @@ public class TeleOPTest extends OpMode {
         follower.update();
         leftTrigger();
         buttonA();
+        buttonB();
         rightBumper();
 
     }
